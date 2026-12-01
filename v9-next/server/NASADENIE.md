@@ -51,3 +51,6 @@ Export zóny z 2026-12-01: `~/Desktop/AI/zalohy/play-ground-wp-2026-11-28/dns-zo
 - Ochrana osobných údajov (`lib/gdpr.ts`) je NÁVRH: klient potvrdí dobu uchovania (3 roky) a zoznam príjemcov.
 - Úplná záloha WordPressu (DB + súbory) z Webglobe pred prepnutím. Verejná kópia (267 stránok, 1166 fotiek) je v `~/Desktop/AI/zalohy/play-ground-wp-2026-11-28/`.
 - Údaje od klienta (záruka, EN 1176, rok založenia, krajiny) pred prepnutím.
+- Hlásenie výpadkov webu zatiaľ nie je (rozhodnutie Samuela 2026-12-02: neriešime). Možnosti: UptimeRobot zadarmo, alebo cron na `prod-s-ai-terminals-tests`.
+- Odosielanie z `web@play-ground.sk` (overenie domény v Resende) len ak by dopyty padali do spamu. Teraz odchádzajú z `web@codx.sk` na `info@play-ground.sk`, `reply_to` je zákazník. Starý WordPress (Contact Form 7) posielal tiež na `info@play-ground.sk`, kópiu zákazníkovi nemal zapnutú.
+- Hero na úvode (`public/kav`, 185 snímok 1600 × 900, ~44 kB) je na veľkých obrazovkách rozmazaný. Lepšia verzia v gite ani na Patrikovej stránke nie je, pôvodný render (555 snímok) má Patrik.
