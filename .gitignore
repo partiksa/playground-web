@@ -1,1 +1,6 @@
 /www/
+
+# menšie verzie fotiek (server/varianty.php, vznikajú pri builde)
+/v9-next/public/**/*-600.webp
+/v9-next/public/**/*-900.webp
+/v9-next/public/**/*-1300.webp

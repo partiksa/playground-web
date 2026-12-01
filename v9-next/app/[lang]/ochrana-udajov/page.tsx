@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Shell from "@/components/Shell";
-import { GDPR } from "@/lib/gdpr";
+import { GDPR, GDPR_GOOGLE } from "@/lib/gdpr";
 import { HREFLANG, LANGS, SITE, toLang } from "@/lib/i18n";
 import { site } from "@/lib/v9";
 
@@ -26,6 +26,9 @@ export default async function OchranaUdajov({ params }: P) {
   const lang = toLang((await params).lang);
   const s = site(lang);
   const g = GDPR[lang];
+  // s Google Tag Managerom (PG_GTM pri builde) sa sekcia o cookies nahradí textom o meraní a reklame
+  const gtm = /^GTM-[A-Z0-9]+$/.test(process.env.PG_GTM || "");
+  const sections = gtm ? g.sections.map((x) => (/cookie/i.test(x.h) ? GDPR_GOOGLE[lang] : x)) : g.sections;
   return (
     <Shell s={s} page="kontakt" path="ochrana-udajov">
       <section className="ph">
@@ -34,7 +37,7 @@ export default async function OchranaUdajov({ params }: P) {
         <p className="lead rv" data-now="" data-d=".15">{g.lead}</p>
         <p className="p rv" data-now="" data-d=".2" style={{ marginTop: "1em", opacity: 0.7 }}>{g.updated}</p>
       </section>
-      {g.sections.map((sec) => (
+      {sections.map((sec) => (
         <section className="sec" key={sec.h}>
           <h2 className="h" style={{ fontSize: "clamp(1.4rem, 1rem + 1.4vw, 2.2rem)", marginBottom: "0.6em" }}>{sec.h}</h2>
           {sec.p.map((t) => <p className="p" key={t.slice(0, 40)}>{t}</p>)}

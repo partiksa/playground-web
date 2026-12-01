@@ -59,6 +59,14 @@ export function isize(rel: string): [number, number] {
   return [w, h];
 }
 
+/** menšie verzie fotky z server/varianty.php (-600, -900, -1300); bez nich undefined */
+export function srcset(rel: string, w: number): string | undefined {
+  if (!rel.endsWith(".webp")) return undefined;
+  const v = VW.filter((x) => x < w && exists(rel.replace(/\.webp$/, `-${x}.webp`))).map((x) => `/${rel.replace(/\.webp$/, `-${x}.webp`)} ${x}w`);
+  return v.length ? [...v, `/${rel} ${w}w`].join(", ") : undefined;
+}
+const VW = [600, 900, 1300];
+
 export function exists(rel: string) {
   return fs.existsSync(path.join(PUB, rel));
 }
@@ -120,12 +128,15 @@ export function site(lang: Lang) {
   const P = (page: PageKey, q = "") => href(lang, page, q);
   const AR = <span className="ar" aria-hidden="true">→</span>;
 
-  function fig(src: string, alt: string, cls = "r43", wipe = true, eager = false) {
+  /** sizes: aká široká je fotka na stránke (pre výber menšej verzie na mobile); predvolené = celá šírka na mobile, polovica na desktope */
+  function fig(src: string, alt: string, cls = "r43", wipe = true, eager = false, sizes = "(max-width: 760px) 100vw, 50vw") {
     const [w, h] = isize(src);
     const d = src.replace(".webp", "-d.webp");
+    const set = srcset(src, w);
     return (
       <figure className={`dp${wipe ? " wipe" : ""} ${cls}`} data-depth={exists(d) ? "/" + d : undefined}>
-        <img src={"/" + src} alt={plain(alt)} width={w} height={h} loading={eager ? undefined : "lazy"} decoding="async" />
+        <img src={"/" + src} srcSet={set} sizes={set ? sizes : undefined} alt={plain(alt)} width={w} height={h}
+          loading={eager ? undefined : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
       </figure>
     );
   }
@@ -209,7 +220,7 @@ export function site(lang: Lang) {
     if (i < 0) return null;
     const it = rzItem(i);
     return (
-      <a className="pc" href={P("realizacie") + "#" + slug} key={slug}>
+      <a className="pc" href={P("realizacie") + slug + "/"} key={slug}>
         {fig(RZ[i].cover, it.alt, cls)}
         <span className="pc-m rv"><span className="pc-pl">{fmt(it.p)} · {fmt(it.y)}</span><span className="pc-t">{fmt(it.t)}</span></span>
       </a>

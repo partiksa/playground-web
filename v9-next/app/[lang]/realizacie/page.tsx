@@ -8,7 +8,7 @@ export const generateMetadata = ({ params }: P) => pageMetadata(params, "realiza
 
 export default async function Realizacie({ params }: P) {
   const s = site(toLang((await params).lang));
-  const { m, T, fmt, fig, cta, rzItem } = s;
+  const { m, T, fmt, P, fig, cta, rzItem } = s;
 
   const flt: [string, string][] = [
     ["all", T("Všetko", "Vše", "All", "Alle")],
@@ -32,7 +32,8 @@ export default async function Realizacie({ params }: P) {
         <button className="md-x" type="button">{m("realizacie.modal.close")}</button>
       </div>
       <div className="md-in">
-        <div className="md-txt"><p className="eb" /><h2 className="h" id="md-t" /><p className="p" /></div>
+        <div className="md-txt"><p className="eb" /><h2 className="h" id="md-t" /><p className="p" />
+          <a className="more md-link" href={P("realizacie")}>{T("Celá realizácia", "Celá realizace", "Full project", "Ganzes Projekt")} <span className="ar" aria-hidden="true">→</span></a></div>
         <div className="md-gw">
           <div className="md-gal" />
           <button className="hs-ar" type="button" aria-label={T("Ďalšia fotka", "Další fotka", "Next photo", "Nächstes Foto")}>{"\u2192"}</button>
@@ -57,15 +58,15 @@ export default async function Realizacie({ params }: P) {
             const pos = (i % 2 === 0) === big ? "big" : "small";
             return (
               <li className={`rz ${pos}`} data-g={g} id={slug} key={slug}>
-                <button className="rz-card" type="button" data-i={i} aria-haspopup="dialog">
-                  {fig(img, it.alt, "r43")}
+                <a className="rz-card" href={`${P("realizacie")}${slug}/`} data-i={i} aria-haspopup="dialog">
+                  {fig(img, it.alt, "r43", true, i === 0, pos === "big" ? "(max-width: 760px) 100vw, 60vw" : "(max-width: 760px) 100vw, 40vw")}
                   <span className="rz-meta">
                     <span className="n">{String(i + 1).padStart(2, "0")}</span>
                     <span className="rz-t">{fmt(it.t)}</span>
                     <span className="rz-pl">{fmt(it.p)}<span className="rz-y">{fmt(it.y)}</span></span>
                     <span className="rz-d">{fmt(it.d)}</span>
                   </span>
-                </button>
+                </a>
               </li>
             );
           })}
@@ -79,10 +80,10 @@ export default async function Realizacie({ params }: P) {
             <ul className="hs-track">
               {RZ.map(({ slug, cover: img, group: gg }, i) => gg !== g ? null : (
                 <li className="hs-item" id={i >= 6 ? slug : undefined} key={slug}>
-                  <button className="rz-card" type="button" data-i={i} aria-haspopup="dialog">
-                    {fig(img, rzItem(i).alt, "r43", false)}
+                  <a className="rz-card" href={`${P("realizacie")}${slug}/`} data-i={i} aria-haspopup="dialog">
+                    {fig(img, rzItem(i).alt, "r43", false, false, "(max-width: 760px) 80vw, 30vw")}
                     <span className="pc-m"><span className="pc-pl">{fmt(rzItem(i).p)} · {fmt(rzItem(i).y)}</span><span className="rz-t">{fmt(rzItem(i).t)}</span></span>
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

@@ -3,6 +3,10 @@ import Shell from "@/components/Shell";
 import { toLang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/meta";
 import { site } from "@/lib/v9";
+import { postup } from "@/lib/podstranky";
+
+/* poradie ihriska.places.items v messages → stránky v lib/segmenty.ts */
+const PLACE_SEG = ["obchodne-centra", "kaviarne", "hotely", "skolky", "aquaparky"];
 
 type P = { params: Promise<{ lang: string }> };
 export const generateMetadata = ({ params }: P) => pageMetadata(params, "ihriska");
@@ -12,18 +16,6 @@ export default async function Ihriska({ params }: P) {
   const { m, T, fmt, P, AR, fig, btnDopyt, secHd, rows, pcards, more, faqSec, F, cta, why } = s;
   preload("/360/r12.webp", { as: "image" });
 
-  const steps = [1, 2, 3, 4, 5].map((i) => m(`home.chapters[${i}].eb`) as string);
-  const sp = [
-    T("Zistíme, pre koho je ihrisko a čo od neho čakáte.", "Zjistíme, pro koho je hřiště a co od něj očekáváte.",
-      "We find out who the playground is for and what you expect from it.", "Wir klären, für wen der Spielplatz ist und was Sie von ihm erwarten."),
-    T("Presne zameriame plochu, výšku stropu, vstupy a okná.", "Přesně zaměříme plochu, výšku stropu, vstupy a okna.",
-      "We precisely measure the floor area, ceiling height, entrances and windows.", "Wir vermessen Fläche, Deckenhöhe, Eingänge und Fenster genau."),
-    T("Návrh, ktorý využije dostupný priestor a sedí na cieľovú skupinu.", "Návrh, který využije dostupný prostor a sedí cílové skupině.",
-      "A design that makes use of the available space and suits the target group.", "Ein Entwurf, der den verfügbaren Raum nutzt und zur Zielgruppe passt."),
-    T("Konštrukcia, obaly a herné prvky.", "Konstrukce, obaly a herní prvky.", "Structure, padding and play elements.", "Konstruktion, Polsterung und Spielelemente."),
-    T("Ihrisko odovzdáme pripravené na okamžité používanie.", "Hřiště předáme připravené k okamžitému používání.",
-      "We hand over the playground ready for immediate use.", "Wir übergeben den Spielplatz sofort betriebsbereit."),
-  ];
   const els = [0, 1, 2, 3, 4, 5].map((i) => m(`ihriska.elements.items[${i}]`) as string);
   const places = [0, 1, 2, 3, 4].map((i) => [m(`ihriska.places.items[${i}].t`), m(`ihriska.places.items[${i}].p`)] as [string, string]);
   const faq = F(2, 4, 8, 9);
@@ -63,7 +55,7 @@ export default async function Ihriska({ params }: P) {
 
       <section className="sec">
         {secHd(T("Postup", "Postup", "Process", "Ablauf"), T("Päť krokov po {O}dovzdanie", "Pět kroků k {P}ředání", "Five steps to {H}andover", "Fünf Schritte bis zur Über{G}abe"), undefined, "02")}
-        {rows(steps.map((t, i) => [t, sp[i]] as [string, string]))}
+        {rows(postup(s))}
         {more("#vznik", m("ihriska.more"))}
       </section>
 
@@ -71,12 +63,20 @@ export default async function Ihriska({ params }: P) {
         {secHd(m("ihriska.elements.eb"), m("ihriska.elements.h"), undefined, "03")}
         {rows(els, true, false)}
         <p className="p rv" style={{ marginTop: 24 }}>{fmt(m("ihriska.elements.note"))}</p>
-        <div className="full" style={{ marginTop: "clamp(56px,7vw,112px)" }}>{fig("img/ihriska-prvky.webp", m("ihriska.elements.alt"), "r21")}</div>
+        <div className="full" style={{ marginTop: "clamp(56px,7vw,112px)" }}>{fig("img/ihriska-prvky.webp", m("ihriska.elements.alt"), "r21", true, false, "100vw")}</div>
       </section>
 
       <section className="sec">
         {secHd(m("ihriska.places.eb"), m("ihriska.places.h"), undefined, "04")}
-        {rows(places)}
+        <ol className="rows">
+          {places.map(([t, d], k) => (
+            <li className="row" key={k}>
+              <span className="n">{String(k + 1).padStart(2, "0")}</span>
+              <h3 className="h h3">{PLACE_SEG[k] ? <a className="row-ln" href={`${P("ihriska")}${PLACE_SEG[k]}/`}>{fmt(t)} {AR}</a> : fmt(t)}</h3>
+              <p className="p">{fmt(d)}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="sec grid flip">

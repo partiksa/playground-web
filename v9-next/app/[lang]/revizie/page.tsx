@@ -71,7 +71,7 @@ export default async function Revizie({ params }: P) {
       <section className="sec">
         {secHd(T("Rozsah", "Rozsah", "Scope", "Umfang"), T("Čo {K}ontrolujeme", "Co {K}ontrolujeme", "What we {C}heck", "Was wir {P}rüfen"), undefined, "01")}
         {rows(scope, true)}
-        <div className="full" style={{ marginTop: "clamp(56px,7vw,112px)" }}>{fig("img/revizie-kontrola-siete.webp", m("revizie.alt"), "r21")}</div>
+        <div className="full" style={{ marginTop: "clamp(56px,7vw,112px)" }}>{fig("img/revizie-kontrola-siete.webp", m("revizie.alt"), "r21", true, false, "100vw")}</div>
         <p className="cap rv">{fmt(m("revizie.cap"))}</p>
       </section>
 

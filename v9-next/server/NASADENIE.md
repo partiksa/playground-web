@@ -21,6 +21,13 @@ Od 2026-11-28 na `prod-s-moje-projekty` (`ssh prod-s-projekty`, 178.104.76.100),
 - Depth mapy pre nové titulné fotky sa na serveri nerobia (chýba torch), karta je potom bez efektu pri pohybe myšou.
 - Nginx: `server/nginx.conf` (vložené v Ploi site konfigurácii), presmerovania 266 starých WordPress adries v `server/presmerovania.conf` (include priamo z repa, po zmene `nginx -t` a reload).
 
+## Podstránky, fotky a meranie (od 2026-12)
+
+- Detail realizácie `/<lang>/realizacie/<slug>/` vzniká pri builde z `content/realizacie.json`; nová realizácia z adminu má stránku a záznam v sitemap automaticky. Zoznam realizácií otvára detail v okne, karta je odkaz na detail.
+- Stránky pre segmenty `/<lang>/ihriska/<seg>/` (kaviarne, obchodne-centra, hotely, skolky, aquaparky): texty v `lib/segmenty.ts`, len overené fakty.
+- Menšie verzie fotiek (`-600`, `-900`, `-1300.webp`) robí `server/varianty.php` (GD) v `npm run prebuild`, nie sú v gite. `fig()` z nich skladá `srcset`.
+- Meranie: Consent Mode v2 (predvolene zamietnuté) a udalosti `generate_lead`, `phone_click`, `email_click` do `dataLayer`. Google Tag Manager sa načíta len pri `'gtm' => 'GTM-XXXX'` v `pg-config.php` (zverejnit.sh ho dá do `PG_GTM`); vtedy sa aj v ochrane údajov zapne sekcia o Google (`GDPR_GOOGLE`).
+
 ## Nasadenie zmeny kódu
 
 1. Lokálne: `npx tsc --noEmit && npm run build`.

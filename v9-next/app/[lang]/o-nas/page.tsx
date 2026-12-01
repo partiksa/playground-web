@@ -34,7 +34,7 @@ export default async function ONas({ params }: P) {
       </section>
 
       <section className="sec">
-        <div className="full">{fig("img/onas-hlavna.webp", m("o-nas.alt"), "r169")}</div>
+        <div className="full">{fig("img/onas-hlavna.webp", m("o-nas.alt"), "r169", true, false, "100vw")}</div>
       </section>
 
       <section className="sec">

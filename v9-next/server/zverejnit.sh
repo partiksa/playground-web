@@ -40,7 +40,8 @@ if [[ ! -d node_modules || package-lock.json -nt node_modules/.pg-stamp ]]; then
   touch node_modules/.pg-stamp
 fi
 
-PG_SITE="$(php -r '$c = require getenv("HOME")."/pg-config.php"; echo $c["site"];')" npm run build
+PG_SITE="$(php -r '$c = require getenv("HOME")."/pg-config.php"; echo $c["site"];')" \
+PG_GTM="$(php -r '$c = require getenv("HOME")."/pg-config.php"; echo $c["gtm"] ?? "";')" npm run build
 
 rsync -a --delete --exclude=/data/ --exclude=/admin/ --exclude=/api/ --exclude=/.well-known/ out/ "$WWW/"
 

@@ -1,5 +1,5 @@
 /* Ochrana osobných údajov: text stránky /<lang>/ochrana-udajov/ v 4 jazykoch.
-   NÁVRH na schválenie klientom (2026-11-28): doba uchovania a zoznam príjemcov treba potvrdiť s PLAYGROUND, s.r.o. */
+   Schválené klientom 2026-12-01. Sekcia o cookies sa pri builde s Google Tag Managerom (PG_GTM) nahradí textom GDPR_GOOGLE. */
 import type { Lang } from "@/lib/i18n";
 
 export type GdprSection = { h: string; p: string[] };
@@ -79,3 +79,27 @@ export const GDPR: Record<Lang, Gdpr> = {
 };
 
 export const GDPR_LINK: Record<Lang, string> = { sk: "Ochrana osobných údajov", cz: "Ochrana osobních údajů", en: "Privacy policy", de: "Datenschutz" };
+
+/* Cookies, keď je zapnuté meranie (Google Tag Manager, Analytics, Ads). Platí len s nastaveným PG_GTM, inak ostáva sekcia vyššie. */
+export const GDPR_GOOGLE: Record<Lang, GdprSection> = {
+  sk: { h: "Súbory cookie a meranie", p: [
+    "Nevyhnutné: v prehliadači si ukladáme vašu voľbu z cookie lišty, aby sa lišta neukazovala znova. Na to súhlas netreba.",
+    "Meranie a reklama: len ak v cookie lište zvolíte „Prijať všetko“, použijeme nástroje Google Analytics 4 a Google Ads (Google Ireland Limited, Írsko) cez Google Tag Manager. Zisťujeme, ktoré stránky sa navštevujú, odkiaľ návštevníci prichádzajú a ktoré reklamy vedú k dopytu (odoslaný formulár, klik na telefón alebo e-mail). Právnym základom je váš súhlas podľa čl. 6 ods. 1 písm. a) GDPR a § 109 ods. 8 zákona o elektronických komunikáciách.",
+    "Google môže údaje prenášať do USA; prenos je chránený rámcom EÚ – USA pre ochranu údajov a štandardnými zmluvnými doložkami. Súhlas môžete kedykoľvek odvolať vymazaním údajov stránky v prehliadači, lišta sa potom ukáže znova. Pri voľbe „Len nevyhnutné“ sa meranie nespustí.",
+  ] },
+  cz: { h: "Soubory cookie a měření", p: [
+    "Nezbytné: v prohlížeči si ukládáme vaši volbu z cookie lišty, aby se lišta nezobrazovala znovu. K tomu souhlas není potřeba.",
+    "Měření a reklama: jen pokud v cookie liště zvolíte „Přijmout vše“, použijeme nástroje Google Analytics 4 a Google Ads (Google Ireland Limited, Irsko) přes Google Tag Manager. Zjišťujeme, které stránky se navštěvují, odkud návštěvníci přicházejí a které reklamy vedou k poptávce (odeslaný formulář, klik na telefon nebo e-mail). Právním základem je váš souhlas podle čl. 6 odst. 1 písm. a) GDPR.",
+    "Google může údaje předávat do USA; předání je chráněno rámcem EU – USA pro ochranu osobních údajů a standardními smluvními doložkami. Souhlas můžete kdykoli odvolat smazáním dat stránky v prohlížeči, lišta se pak zobrazí znovu. Při volbě „Jen nezbytné“ se měření nespustí.",
+  ] },
+  en: { h: "Cookies and measurement", p: [
+    "Necessary: your browser stores your choice from the cookie bar so that the bar is not shown again. No consent is needed for this.",
+    "Measurement and advertising: only if you choose “Accept all” in the cookie bar do we use Google Analytics 4 and Google Ads (Google Ireland Limited, Ireland) via Google Tag Manager. We learn which pages are visited, where visitors come from and which ads lead to an enquiry (a submitted form, a click on the phone number or e-mail). The legal basis is your consent under Art. 6(1)(a) GDPR.",
+    "Google may transfer data to the USA; the transfer is protected by the EU–US Data Privacy Framework and standard contractual clauses. You can withdraw consent at any time by clearing this site's data in your browser; the cookie bar will then appear again. With “Necessary only”, no measurement runs.",
+  ] },
+  de: { h: "Cookies und Messung", p: [
+    "Notwendig: Ihr Browser speichert Ihre Auswahl aus der Cookie-Leiste, damit die Leiste nicht erneut erscheint. Dafür ist keine Einwilligung nötig.",
+    "Messung und Werbung: Nur wenn Sie in der Cookie-Leiste „Alle akzeptieren“ wählen, nutzen wir Google Analytics 4 und Google Ads (Google Ireland Limited, Irland) über den Google Tag Manager. Wir erfahren, welche Seiten besucht werden, woher Besucher kommen und welche Anzeigen zu einer Anfrage führen (abgeschicktes Formular, Klick auf Telefon oder E-Mail). Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO.",
+    "Google kann Daten in die USA übermitteln; die Übermittlung ist durch das EU-US Data Privacy Framework und Standardvertragsklauseln geschützt. Sie können die Einwilligung jederzeit widerrufen, indem Sie die Daten dieser Website im Browser löschen; die Cookie-Leiste erscheint dann erneut. Bei „Nur notwendige“ läuft keine Messung.",
+  ] },
+};

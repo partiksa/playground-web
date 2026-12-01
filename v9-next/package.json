@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "prebuild": "php server/varianty.php public || echo 'varianty: php chýba, preskočené'",
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve out",

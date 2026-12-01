@@ -9,6 +9,7 @@ type Choice = "all" | "necessary";
 declare global {
   interface Window {
     PG_COOKIES?: Choice;
+    gtag?: (...a: unknown[]) => void;
   }
 }
 
@@ -39,6 +40,9 @@ export default function Cookies({ lang }: { lang: Lang }) {
   function pick(c: Choice) {
     try { localStorage.setItem(KEY, c); } catch {}
     window.PG_COOKIES = c;
+    // Consent Mode v2: súhlas pre meranie a reklamy len pri „Prijať všetko“ (predvolené je zamietnuté, layout.tsx)
+    const v = c === "all" ? "granted" : "denied";
+    window.gtag?.("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
     setOn(false);
     setTimeout(() => setShow(false), 650);
   }

@@ -1,6 +1,7 @@
 /* Realizácie: filter podľa typu, detail s galériou, otvorenie z odkazu (realizacie.html#slug) */
 (function () {
   var md = document.getElementById("md"), gal = md.querySelector(".md-gal"), root = document.documentElement;
+  var link = md.querySelector(".md-link"), base = link ? link.getAttribute("href") : "";
   var el = { n: md.querySelector(".md-bar .n"), pl: md.querySelector(".md-txt .eb"), t: md.querySelector(".md-txt .h"), d: md.querySelector(".md-txt .p") };
   var PHOTO = md.dataset.photo || "fotka";
   var cur = -1, opener = null, open = false, tl;
@@ -12,6 +13,7 @@
     el.pl.textContent = p.p + ", " + p.y;
     el.t.textContent = p.t;
     el.d.textContent = p.d;
+    if (link) link.href = base + encodeURIComponent(p.s) + "/";
     gal.innerHTML = p.f.map(function (f, k) {
       // f[0] = celá cesta (/rz/<slug>/01.webp); texty z admina sa escapujú
       return '<figure style="aspect-ratio:' + f[1] + "/" + f[2] + '"><img src="' + esc(f[0]) + '" alt="' + esc(p.t + ", " + p.p + ", " + PHOTO + " " + (k + 1)) +
@@ -51,7 +53,13 @@
   }
   function step(d) { var i = (cur + d + RZ.length) % RZ.length; gsap.to([el.pl, el.t, el.d, gal], { autoAlpha: 0, duration: .2, onComplete: function () { gsap.set(gal, { autoAlpha: 1 }); show(i); } }); }
 
-  document.querySelectorAll(".rz-card").forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i, b); }); });
+  // karta je odkaz na stránku realizácie (pre Google a nový panel); bežný klik otvorí detail v okne
+  document.querySelectorAll(".rz-card").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+      e.preventDefault(); show(+b.dataset.i, b);
+    });
+  });
   md.querySelector(".md-x").addEventListener("click", hide);
   md.querySelector(".md-prev").addEventListener("click", function () { step(-1); });
   md.querySelector(".md-next").addEventListener("click", function () { step(1); });
