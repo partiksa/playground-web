@@ -29,9 +29,11 @@ Od 2026-11-28 na `prod-s-moje-projekty` (`ssh prod-s-projekty`, 178.104.76.100),
 
 ## Prepnutie na play-ground.sk (až po súhlase Samuela a klienta)
 
-1. Deň vopred vo Webglobe znížiť TTL `@` na 300.
-2. V Ploi pridať doménu `play-ground.sk` a `www.play-ground.sk` k site (alias) a vydať certifikát až po zmene DNS.
-3. Webglobe DNS: A `@` → 178.104.76.100. `www` je CNAME na `@`. **`webmail` je CNAME na `@`**: zmeniť na A 212.57.32.72, inak prestane fungovať webmail. MX, `mail`, `ftp`, `autodiscover`, SPF a `google-site-verification` NEMENIŤ.
+Export zóny z 2026-12-01: `~/Desktop/AI/zalohy/play-ground-wp-2026-11-28/dns-zona-2026-12-01.txt`. TTL `@` je už 300. NS `ns1-4.nic.sk` (Webglobe), MX `mailin.mx-hub.*`, DKIM aj DMARC (`p=none`) už existujú.
+
+1. V Ploi pridať doménu `play-ground.sk` a `www.play-ground.sk` k site (alias) a vydať certifikát až po zmene DNS.
+2. Webglobe DNS: zmeniť len A `@` → 178.104.76.100. `www` a wildcard `*` sú CNAME na `@`, idú s ním. **Pridať A `webmail` → 212.57.32.72**, inak ho wildcard pošle na Hetzner. `ftp` je samostatné A (ostáva na Webglobe). MX, `mail`, `imap`, `pop3`, `smtp`, `autoconfig`, `autodiscover`, SPF, DKIM, DMARC a `google-site-verification` NEMENIŤ.
+3. Hosting Webglobe (Webhosting Plus, zaplatený do 2027-03-05, ~131 €/rok) NERUŠIŤ: sú v ňom e-maily `info@`, `office@`, `play-ground@`. Doména platí do 2027-03-06.
 4. `pg-config.php`: `site` → `https://play-ground.sk`, `mail_to` → `info@play-ground.sk`, potom `zverejnit.sh` (canonical, sitemap a hreflang sa prepíšu).
 5. Overiť presmerovania, formulár, admin, Search Console (nová sitemap).
 6. WordPress na Webglobe nechať 1 až 3 mesiace ako zálohu.
