@@ -4,14 +4,14 @@ Od 2026-11-28 na `prod-s-moje-projekty` (`ssh prod-s-projekty`, 178.104.76.100),
 
 | Čo | Kde |
 |---|---|
-| Test | `https://playground.codx.sk` (A v zóne codx.sk, noindex cez hlavičku `X-Robots-Tag`) |
-| Ostrá adresa | `https://play-ground.sk`, zatiaľ NEPREPNUTÁ (DNS vo Webglobe, A `@` stále na Webglobe 212.57.32.72) |
-| Ploi | site 440349, používateľ `playground` (system user 96689), PHP 8.4 pool `playground`, cert 685017 (playground.codx.sk), cron 364252 |
+| Test | `https://playground.codx.sk` (A v zóne codx.sk, noindex cez hlavičku `X-Robots-Tag`), ten istý web ako ostrý |
+| Ostrá adresa | `https://play-ground.sk` od 2026-12-01 (DNS vo Webglobe: A `@` → 178.104.76.100, A `webmail` → 212.57.32.72). `www` presmeruje 301 na hlavnú doménu. |
+| Ploi | site 440349, používateľ `playground` (system user 96689), PHP 8.4 pool `playground`, cert 686671 (playground.codx.sk, play-ground.sk, www; od 2026-12-01, starý 685017 neaktívny), cron 364252 |
 | Priečinok | `/home/playground/playground.codx.sk` = git clone `partiksa/playground-web` (HTTPS, verejné repo), vetva `hetzner` |
 | Web root | `www/` (mimo gitu): výstup `out/`, `www/admin` (PHP admin), `www/api/kontakt.php`, `www/data` (dáta adminu, NEMAZAŤ) |
 | Nastavenie | `/home/playground/pg-config.php` (640): `site`, `admin_hash`, `deepl_key`, `resend_key`, `mail_from`, `mail_to` |
 | Admin | `/admin/`, len heslo (bez mena), heslo na Macu v `~/.config/playground-admin/heslo-hetzner.txt` |
-| Formulár | `/api/kontakt.php` → Resend z `web@codx.sk`, `reply_to` = zákazník. Počas testu `mail_to` = Samuelov Gmail, pri prepnutí zmeniť na `info@play-ground.sk` |
+| Formulár | `/api/kontakt.php` → Resend z `web@codx.sk`, `reply_to` = zákazník. `mail_to` = `info@play-ground.sk` (od 2026-12-01) |
 | Log zverejnenia | `/home/playground/zverejnit.log` |
 
 ## Ako to funguje
@@ -27,7 +27,7 @@ Od 2026-11-28 na `prod-s-moje-projekty` (`ssh prod-s-projekty`, 178.104.76.100),
 2. Commit a push do `hetzner`.
 3. Ploi deploy (site 440349) alebo ručne: `sudo -u playground -H bash -lc "cd ~/playground.codx.sk && git checkout -- v9-next/content/realizacie.json && git pull --ff-only origin hetzner && ./v9-next/server/zverejnit.sh"`. Pri zmene PHP reload PHP-FPM.
 
-## Prepnutie na play-ground.sk (až po súhlase Samuela a klienta)
+## Prepnutie na play-ground.sk (HOTOVÉ 2026-12-01, postup pre prípad návratu)
 
 Export zóny z 2026-12-01: `~/Desktop/AI/zalohy/play-ground-wp-2026-11-28/dns-zona-2026-12-01.txt`. TTL `@` je už 300. NS `ns1-4.nic.sk` (Webglobe), MX `mailin.mx-hub.*`, DKIM aj DMARC (`p=none`) už existujú.
 
