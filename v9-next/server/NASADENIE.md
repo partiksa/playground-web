@@ -27,6 +27,7 @@ Od 2026-11-28 na `prod-s-moje-projekty` (`ssh prod-s-projekty`, 178.104.76.100),
 - Stránky pre segmenty `/<lang>/ihriska/<seg>/` (kaviarne, obchodne-centra, hotely, skolky, aquaparky): texty v `lib/segmenty.ts`, len overené fakty.
 - Menšie verzie fotiek (`-600`, `-900`, `-1300.webp`) robí `server/varianty.php` (GD) v `npm run prebuild`, nie sú v gite. `fig()` z nich skladá `srcset`.
 - Meranie: Consent Mode v2 (predvolene zamietnuté) a udalosti `generate_lead`, `phone_click`, `email_click` do `dataLayer`. Google Tag Manager sa načíta len pri `'gtm' => 'GTM-XXXX'` v `pg-config.php` (zverejnit.sh ho dá do `PG_GTM`); vtedy sa aj v ochrane údajov zapne sekcia o Google (`GDPR_GOOGLE`).
+- Od 2026-12-03 ostré: GTM `GTM-NFP2RXR7` (účet Playground s.r.o.), GA4 `G-2F327H2QXW` (stream play-ground.sk web). Značky sa nastavujú v GTM, import z `google-ads/gtm-import.json` (mimo repa). GTM-5QBDZQPJ je Google tag, ktorý vytvorilo GA4; na web nejde.
 
 ## Nasadenie zmeny kódu
 
