@@ -94,7 +94,7 @@
         box.querySelector(".done .p").textContent = KT.sentText;
         box.querySelector(".done .acts").hidden = true;
         // meranie: odoslaný dopyt (Google Ads konverzia cez GTM)
-        if (window.dataLayer) dataLayer.push({ event: "generate_lead", form_service: v("co") || "nezadane", form_lang: KT.lang, form_attachment: !!(plan && file.files && file.files[0]) });
+        if (window.dataLayer) dataLayer.push({ event: "generate_lead", form_service: v("co") || "nezadane", form_venue: v("typ") || "nezadane", form_timing: v("kedy") || "nezadane", form_lang: KT.lang, form_attachment: !!(plan && file.files && file.files[0]) });
       } else {
         location.href = href;
       }
